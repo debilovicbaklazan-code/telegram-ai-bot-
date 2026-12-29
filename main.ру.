@@ -1,0 +1,43 @@
+import asyncio
+import os
+from aiogram import Bot, Dispatcher, types
+from aiogram.filters import Command
+from dotenv import load_dotenv
+
+load_dotenv()
+
+TOKEN = os.getenv("BOT_TOKEN")
+
+bot = Bot(token=TOKEN)
+dp = Dispatcher()
+
+@dp.message(Command("start"))
+async def start(message: types.Message):
+    await message.answer(
+        "Привет! Я твой ИИ-бот 🤖\n"
+        "Напиши мне сообщение, чтобы начать общение."
+    )
+
+@dp.message(Command("help"))
+async def help_command(message: types.Message):
+    await message.answer(
+        "Доступные команды:\n"
+        "/start — запуск\n"
+        "/help — помощь"
+    )
+
+@dp.message()
+async def messages(message: types.Message):
+    await message.answer(
+        "Я получил твоё сообщение!\n"
+        "Скоро здесь появится полноценный ИИ."
+    )
+
+async def main():
+    if not TOKEN:
+        raise RuntimeError("Не задан BOT_TOKEN")
+
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main()) 
